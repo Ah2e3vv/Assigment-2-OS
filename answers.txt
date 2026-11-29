@@ -1,0 +1,49 @@
+Exercise1 :
+fork() make a copy so having a parent and child , it returns 0 in child proccess and child PID inside the parent proccess the order of 2 lines is changes every time we run because the OS sechduler manege who runs first
+
+
+
+Exercise2 :
+sleep 300 & runs the command in background 
+jobs show all the background jobs
+
+
+Exercise3 : 
+ps aux | grep sleep find proccess and display its PID
+kill PID stops the proccess then using ps aux | grep sleep to show that the process is end
+
+
+Exercise4 :
+kill -STOP pause the proccess and it becomes (stopped)
+kill -CONT resume the proccess
+
+ 
+Exercise5 :
+file1.c has function named hello() and file2.c has function main() and it calls hello()
+gcc file1.c file2.c -o output-program interperted both and the linker connceted the call 
+in file2.c to the defination in file1.c, output is "Hello from file1!".
+when  changing the message in file1.c and recompiled, the output changed even
+though file2.c wasnt touched. when i tried gcc file2.c -o test without file1.c
+i got "undefined reference to hello" because the linker couldnt find it.
+
+
+Exercise 6: Loader 
+ldd simple_program showes 3 shared libraries:
+linux-vdso.so.1 - mapped by the kernel, not a real file on disk.
+libc.so.6 - the C library that has printf().
+ld-linux-x86-64.so.2 - the dynamic loader that loads the other libraries.
+
+What is the Linker 
+the linker takes the object files (.o) from the compiler and joins them into
+one executable. it finds where each function is defined and connects the calls
+to it. if a function is missing it gives undefined reference error.
+
+What is the Loader
+the loader runs when we execute a program. it takes the executable from disk,
+puts it in memory, loads the shared libraries it needs (like libc), and then
+starts the program so main() runs.
+
+Makefile
+the Makefile has rules to compile the 3 programs. "make" or "make all" builds
+all of them, "make run" runs them and also runs ldd, "make clean" deletes
+the compiled files.
